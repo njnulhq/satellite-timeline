@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2008 年以来国产对地观测卫星时间轴</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --navy:#1e3c72; --navy2:#2a5298; --ink:#2b2f36; --muted:#6e7682;
+  --line:#d9e1ec; --bg:#f4f7fc; --card:#ffffff;
+  --weather:#2f7fb8; --disaster:#e8833a; --ocean:#199eb0;
+  --optical:#1e3c72; --sar:#7a5ea8; --hyperspec:#c25b5b; --survey:#3f9d63;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 80px}
+
+/* header */
+header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:34px 20px 26px}
+header .wrap{padding-bottom:0}
+header h1{font-size:30px;font-weight:900;letter-spacing:.5px;margin-bottom:10px}
+header p.sub{font-size:16px;opacity:.9}
+.kpis{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+.kpi{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 18px;min-width:150px}
+.kpi b{display:block;font-size:26px;font-weight:900}
+.kpi span{font-size:13px;opacity:.85}
+
+/* controls */
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);padding:16px 0 12px;border-bottom:1px solid var(--line)}
+.bar-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+button.play{background:var(--navy);color:#fff;border:none;border-radius:10px;padding:11px 22px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+button.play:hover{background:var(--navy2)}
+button.play.off{background:var(--muted)}
+.progress{font-size:14px;color:var(--muted);min-width:110px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;color:var(--ink);font-family:inherit}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* timeline */
+.timeline{position:relative;margin-top:26px;padding-left:52px}
+.timeline::before{content:"";position:absolute;left:18px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--navy),var(--navy2));border-radius:3px}
+.year{position:relative;margin:30px 0 14px}
+.year::before{content:"";position:absolute;left:-41px;top:4px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--navy)}
+.year h2{font-size:20px;font-weight:900;color:var(--navy)}
+.year .yc{font-size:13px;color:var(--muted);margin-left:8px}
+
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(30,60,114,.08);opacity:0;transform:translateX(26px);transition:opacity .5s ease,transform .5s ease}
+.card.lit{opacity:1;transform:translateX(0)}
+.card::before{content:"";position:absolute;left:-38px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--gc,#999);border:2px solid #fff;box-shadow:0 0 0 2px var(--gc,#999)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.date{font-weight:700;color:var(--navy);font-size:15px}
+.tag{font-size:12px;color:#fff;border-radius:6px;padding:3px 9px;background:var(--gc,#999)}
+.tag-wrap{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.card h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.meta{font-size:13.5px;color:var(--ink);margin:3px 0}
+.meta b{color:var(--muted);font-weight:500;margin-right:6px}
+.use{font-size:13.5px;color:var(--ink);margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.state{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot.active{background:var(--survey)} .dot.retired{background:#9aa3ad}
+.dot.extended{background:var(--disaster)} .dot.testing{background:var(--ocean)}
+
+/* 里程碑亮点卡片 */
+:root{--gold:#c9922e;--goldbg:#fff8ec;}
+.card.star{background:linear-gradient(180deg,#fffdf8,#fff5e6);border-color:#e8c47a;box-shadow:0 4px 16px rgba(201,146,46,.18)}
+.card.star::before{background:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.star-badge{font-size:12px;color:#fff;background:var(--gold);border-radius:6px;padding:3px 9px;font-weight:700;white-space:nowrap}
+.star-note{margin-top:8px;padding:8px 11px;background:rgba(201,146,46,.12);border-left:3px solid var(--gold);border-radius:8px;font-size:13.5px;color:#6b4a12}
+.star-note b{color:var(--gold);font-weight:700;margin-right:6px}
+
+.note{margin-top:34px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:13px;color:var(--muted)}
+.note p{margin:5px 0}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>逐梦苍穹：2008 年以来国产对地观测卫星</h1>
+    <p class="sub">从借别人的卫星看图，到自己的星座成群组网 —— 一颗一颗，按时间轴点亮我国自主可控的对地观测体系</p>
+    <div class="kpis">
+      <div class="kpi"><b id="kTotal">37</b><span>清单代表性卫星（颗）</span></div>
+      <div class="kpi"><b id="kActive">30</b><span>当前在轨 / 测试 / 超期服役</span></div>
+      <div class="kpi"><b>11</b><span>里程碑亮点卫星（第一 / 之最）</span></div>
+      <div class="kpi"><b>7</b><span>观测类型组别</span></div>
+      <div class="kpi"><b>约 1718</b><span>我国在轨卫星总量（全口径 · SpaceMapper 2026-11）</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="bar">
+    <div class="bar-inner">
+      <button class="play" id="btnPlay">▶ 开始播放</button>
+      <span class="progress" id="progress">已展现 0 / 37</span>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+  <div class="timeline" id="timeline"></div>
+  <div class="note">
+    <p><b>口径说明：</b>本时间轴收录 2008 年 5 月以来我国发射的代表性国产对地观测卫星（气象、环境减灾、海洋、光学与商业遥感、微波 SAR / InSAR、高光谱、立体测绘），共 37 颗，用于课堂教学展示，并非全部在役卫星清单。</p>
+    <p>“约 1718 颗”为 SpaceMapper 太空地图 2026 年 11 月平台编目的我国在轨卫星全口径总数（含遥感、通信、导航、互联网星座及空间站），随新发射实时变动；与本清单的代表性观测卫星统计范围不同，不可并列比较。</p>
+    <p>状态标签：绿色为在轨运行，蓝色为在轨测试，橙色为超期服役，灰色为已退役或由后续星接替。</p>
+    <p>金色边框与「★ 里程碑」勋章，标注具有“国内第一 / 最高指标 / 标志性突破”意义的卫星；金色条内为其标志性能力或地位说明。</p>
+  </div>
+</div>
+
+<script>
+const DATA = [{"time": "2008-05", "year": "2008", "name": "风云三号A星（FY-3A）", "cat": "气象卫星（极轨）", "group": "weather", "orbit": "太阳同步轨道", "res": "多通道可见光/红外/微波综合探测", "use": "全球气象观测、大气温湿度与地表环境监测", "status": "已停止运行", "stateCls": "retired", "stateLabel": "退役 / 接替", "badge": null, "star": null}, {"time": "2008-09-06", "year": "2008", "name": "环境减灾一号A星（HJ-1A）", "cat": "环境减灾卫星", "group": "disaster", "orbit": "太阳同步轨道", "res": "CCD 30 m / 幅宽 700 km；高光谱 100 m / 幅宽 50 km", "use": "大范围生态环境与自然灾害动态监测、应急评估", "status": "已被后续星接替", "stateCls": "retired", "stateLabel": "退役 / 接替", "badge": null, "star": null}, {"time": "2008-09-06", "year": "2008", "name": "环境减灾一号B星（HJ-1B）", "cat": "环境减灾卫星", "group": "disaster", "orbit": "太阳同步轨道", "res": "CCD 30 m；红外 150 m / 幅宽 720 km", "use": "环境与灾害监测、夜间及地表温度探测", "status": "已被后续星接替", "stateCls": "retired", "stateLabel": "退役 / 接替", "badge": null, "star": null}, {"time": "2010-11-05", "year": "2010", "name": "风云三号B星（FY-3B）", "cat": "气象卫星（极轨）", "group": "weather", "orbit": "太阳同步轨道", "res": "与 A 星上、下午组网，全球资料时效由 12 小时提升至 4.5 小时", "use": "气象预报、全球大气与地表观测", "status": "已停止运行", "stateCls": "retired", "stateLabel": "退役 / 接替", "badge": null, "star": null}, {"time": "2011-08-16", "year": "2011", "name": "海洋二号A星（HY-2A）", "cat": "海洋动力环境卫星", "group": "disaster", "orbit": "太阳同步轨道", "res": "主动+被动微波探测海面风场、高度、浪高", "use": "海面风/浪/高度、重力场与大洋环流监测；首颗海洋动力环境卫星", "status": "已停止运行", "stateCls": "retired", "stateLabel": "退役 / 接替", "badge": "首颗海洋动力环境卫星", "star": "我国首颗集主动、被动微波于一体的海洋动力环境卫星，填补了实时获取海面风场、高度、浪高的国内空白"}, {"time": "2012-01-09", "year": "2012", "name": "资源三号01星（ZY-3-01）", "cat": "立体测绘卫星", "group": "survey", "orbit": "太阳同步轨道", "res": "正视全色 2.1 m、前后视 3.5 m、多光谱约 5.8 m", "use": "1:5 万基础测绘与立体测图；首颗民用立体测绘卫星", "status": "超期服役", "stateCls": "extended", "stateLabel": "超期服役", "badge": "首颗民用立体测绘卫星", "star": "我国首颗自主民用高分辨率立体测图卫星，三线阵立体相机配多光谱，支撑 1:5 万基础测绘生产"}, {"time": "2012-11-19", "year": "2012", "name": "环境减灾一号C星（HJ-1C）", "cat": "环境减灾卫星", "group": "disaster", "orbit": "太阳同步轨道", "res": "条带模式 5 m / 幅宽 40 km；扫描模式 20 m / 幅宽 100 km", "use": "全天候、全天时环境与灾害监测，具备一定穿透能力", "status": "已停止运行", "stateCls": "retired", "stateLabel": "退役 / 接替", "badge": null, "star": null}, {"time": "2013-04-26", "year": "2013", "name": "高分一号（GF-1）", "cat": "高分光学卫星", "group": "optical", "orbit": "太阳同步轨道", "res": "2 m 全色 / 8 m 多光谱；16 m 宽幅", "use": "国土普查、资源环境、农业与防灾减灾", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": "高分专项首发星", "star": "高分辨率对地观测系统重大专项首发星，2 m 全色 / 8 m 多光谱 / 16 m 宽幅，拉开我国高分遥感建设序幕"}, {"time": "2013-09-23", "year": "2013", "name": "风云三号C星（FY-3C）", "cat": "气象卫星（极轨）", "group": "weather", "orbit": "太阳同步轨道", "res": "多通道综合探测", "use": "气象业务观测、气候变化研究", "status": "已停止运行", "stateCls": "retired", "stateLabel": "退役 / 接替", "badge": null, "star": null}, {"time": "2014", "year": "2014", "name": "高分二号（GF-2）", "cat": "高分光学卫星", "group": "optical", "orbit": "太阳同步轨道", "res": "全色 0.8 m", "use": "精细国土资源调查与城市观测；民用遥感跨入亚米级", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": "首颗亚米级民用光学", "star": "全色 0.8 m，我国民用光学遥感由此跨入亚米级时代"}, {"time": "2015-10-07", "year": "2015", "name": "吉林一号首组（Jilin-1）", "cat": "商业遥感卫星", "group": "optical", "orbit": "太阳同步轨道", "res": "光学 0.72 m 全色 / 2.88 m 多光谱；视频星 1.13 m", "use": "土地测绘、智慧城市、交通监测与应急；我国商业遥感起步代表", "status": "星座持续组网", "stateCls": "active", "stateLabel": "在轨运行", "badge": "首个商业遥感星座", "star": "我国首个自主研发的商用遥感卫星组星，一箭四星，开创了国内商业遥感应用的先河"}, {"time": "2015-12-29", "year": "2015", "name": "高分四号（GF-4）", "cat": "高分光学卫星", "group": "optical", "orbit": "地球静止轨道", "res": "可见光 50 m、中波红外 400 m", "use": "凝视跟踪动态目标，台风、森林火点、海事等大范围连续观测；首颗静止轨道光学遥感卫星", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": "首颗静止轨道高分卫星", "star": "我国首颗地球同步（静止）轨道高分辨率对地观测卫星，可对同一区域凝视连续观测"}, {"time": "2016-05-30", "year": "2016", "name": "资源三号02星（ZY-3-02）", "cat": "立体测绘卫星", "group": "survey", "orbit": "太阳同步轨道", "res": "立体成像 + 多光谱", "use": "基础测绘与地理信息产品生产，与 01 星组网", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2016-08-10", "year": "2016", "name": "高分三号（GF-3）", "cat": "高分微波 SAR 卫星", "group": "sar", "orbit": "太阳同步轨道", "res": "分辨率最高 1 m 级，多成像模式、多极化", "use": "全天候、全天时成像；海洋、国土、水利与减灾监测；首颗 1 m 级 C 频段多极化 SAR", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": "首颗 1 m 级 C 频段 SAR", "star": "我国首颗 1 m 级多极化 C 频段合成孔径雷达卫星，云、雨、雾条件下全天候全天时成像"}, {"time": "2016-12-28", "year": "2016", "name": "高景一号01/02星", "cat": "商业遥感卫星", "group": "optical", "orbit": "太阳同步轨道", "res": "全色 0.5 m、多光谱 2 m，幅宽约 12 km", "use": "高分辨率商业测绘与地理信息服务", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2017-11-15", "year": "2017", "name": "风云三号D星（FY-3D）", "cat": "气象卫星（极轨）", "group": "weather", "orbit": "太阳同步轨道", "res": "多通道综合探测", "use": "气象业务观测、生态与环境遥感", "status": "在轨运行", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2018-01-09", "year": "2018", "name": "高景一号03/04星", "cat": "商业遥感卫星", "group": "optical", "orbit": "太阳同步轨道", "res": "全色 0.5 m、多光谱 2 m", "use": "与 01/02 星组成我国首个 0.5 m 级高分辨率商业遥感星座", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2018-05-09", "year": "2018", "name": "高分五号（GF-5）", "cat": "高分高光谱卫星", "group": "hyperspec", "orbit": "太阳同步轨道", "res": "光谱分辨率 0.3—0.5 nm，空间分辨率约 30 m", "use": "大气环境、矿物与植被识别、高光谱地物分类", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": "330 通道全谱段高光谱", "star": "AHSI 可见短波红外高光谱相机在 400—2500 nm 范围内获取 330 个光谱通道，30 m 分辨率、60 km 幅宽，高光谱综合性能国际领先"}, {"time": "2018-06-02", "year": "2018", "name": "高分六号（GF-6）", "cat": "高分光学卫星", "group": "optical", "orbit": "太阳同步轨道", "res": "2 m / 8 m；16 m 宽幅幅宽 800 km", "use": "精准农业、林业资源调查；与高分一号组网重访缩短至约 2 天", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2018-09-07", "year": "2018", "name": "海洋一号C星（HY-1C）", "cat": "海洋水色卫星", "group": "ocean", "orbit": "太阳同步轨道", "res": "水色水温与海岸带多光谱观测", "use": "大洋水色水温、近海与海岸带资源生态监测；民用空间基础设施首颗海洋业务卫星", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2018-10", "year": "2018", "name": "海洋二号B星（HY-2B）", "cat": "海洋动力环境卫星", "group": "disaster", "orbit": "太阳同步轨道", "res": "主动+被动微波探测风/浪/高度", "use": "海洋动力环境监测与海况预报", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2019-11-03", "year": "2019", "name": "高分七号（GF-7）", "cat": "立体测绘卫星", "group": "survey", "orbit": "太阳同步轨道", "res": "亚米级立体成像 + 高精度激光测高", "use": "民用 1:1 万比例尺卫星立体测图；国土测绘、城乡建设与统计调查", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": "首颗亚米级立体测绘", "star": "我国首颗民用亚米级光学传输型立体测绘卫星，搭载首套星载激光测高仪，实现无控制点高精度高程测量"}, {"time": "2019-11-28", "year": "2019", "name": "高分十二号（GF-12）", "cat": "高分微波 SAR 卫星", "group": "sar", "orbit": "太阳同步轨道", "res": "地面像元分辨率最高可达亚米级", "use": "国土普查、城市规划、土地确权、路网设计、农作物估产与防灾减灾", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2020-06-11", "year": "2020", "name": "海洋一号D星（HY-1D）", "cat": "海洋水色卫星", "group": "ocean", "orbit": "太阳同步轨道", "res": "水色水温与海岸带多光谱观测", "use": "与海洋一号 C 星组成上、下午组网的首个海洋民用业务星座", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2020-07-25", "year": "2020", "name": "资源三号03星（ZY-3-03）", "cat": "立体测绘卫星", "group": "survey", "orbit": "太阳同步轨道", "res": "立体成像 + 多光谱", "use": "新型基础测绘、全球地理信息资源建设、应急测绘保障", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2020-09-21", "year": "2020", "name": "海洋二号C星（HY-2C）", "cat": "海洋动力环境卫星", "group": "disaster", "orbit": "倾斜轨道（约 66°）", "res": "主动+被动微波，快速重访海面风场", "use": "与 B 星组网，缩短观测周期；海面风/浪/高度监测", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2020-09-27", "year": "2020", "name": "环境减灾二号A/B星（HJ-2A/B）", "cat": "环境减灾卫星", "group": "disaster", "orbit": "太阳同步轨道", "res": "16 m 多光谱、48 m 高光谱、48 m 红外", "use": "应急管理、环境保护、自然资源、水利、农业、林业、地震等监测；接替环境减灾一号 A/B", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2021-05-19", "year": "2021", "name": "海洋二号D星（HY-2D）", "cat": "海洋动力环境卫星", "group": "disaster", "orbit": "倾斜轨道", "res": "主动+被动微波探测", "use": "与 B、C 星组网构成海洋动力环境监测网，小时级覆盖主要海域", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2021-06-03", "year": "2021", "name": "风云四号B星（FY-4B）", "cat": "气象卫星（静止）", "group": "weather", "orbit": "地球静止轨道", "res": "14 通道以上成像；高光谱大气垂直探测", "use": "静止轨道高精度气象观测、台风与中尺度天气监测", "status": "在轨运行", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2021-07-05", "year": "2021", "name": "风云三号E星（FY-3E）", "cat": "气象卫星（极轨）", "group": "weather", "orbit": "晨昏轨道（太阳同步）", "res": "多通道综合探测", "use": "晨昏轨道观测，补齐全球观测时段覆盖", "status": "在轨运行", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2022", "year": "2022", "name": "陆地探测一号（LT-1）", "cat": "InSAR 编队卫星", "group": "sar", "orbit": "太阳同步双星绕飞编队", "res": "L 波段干涉测量，双星重访周期约 4 天", "use": "InSAR 地表形变监测、地质灾害与地面沉降调查", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": "L 波段双星 InSAR 编队", "star": "L 波段干涉测量双星组网，单星 8 天 / 双星 4 天重访，支持毫米级地表形变与地质灾害监测"}, {"time": "2023-04-16", "year": "2023", "name": "风云三号G星（FY-3G）", "cat": "气象卫星（极轨）", "group": "weather", "orbit": "倾斜轨道", "res": "全球降水测量探测", "use": "倾斜轨道降水测量，弥补极轨降水观测缺口", "status": "在轨运行", "stateCls": "active", "stateLabel": "在轨运行", "badge": "首颗低倾角降水测量卫星", "star": "我国首颗低倾角轨道降水测量卫星，提供全球中低纬降水三维结构，是全球第三颗主动降水测量卫星"}, {"time": "2023-08-03", "year": "2023", "name": "风云三号F星（FY-3F）", "cat": "气象卫星（极轨）", "group": "weather", "orbit": "上午轨道（太阳同步）", "res": "多通道综合探测", "use": "上午轨道气象业务观测", "status": "在轨运行", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2023-11-16", "year": "2023", "name": "海洋三号01星（HY-3-01）", "cat": "海洋水色卫星", "group": "ocean", "orbit": "太阳同步轨道", "res": "新一代水色观测，提高空间与光谱分辨率、拓展探测谱段", "use": "全球大洋高精度、多谱段、长时间序列水色观测；与海洋一号 C/D 组网", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2025-09-27", "year": "2025", "name": "风云三号H星（FY-3H）", "cat": "气象卫星（极轨）", "group": "weather", "orbit": "下午轨道（太阳同步）", "res": "多通道综合探测", "use": "下午轨道气象业务观测", "status": "在轨运行", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2025-12-16", "year": "2025", "name": "资源三号04星（ZY-3-04）", "cat": "立体测绘卫星", "group": "survey", "orbit": "太阳同步轨道", "res": "高分辨率立体影像 + 多光谱影像 + 激光测高", "use": "大比例尺立体测绘生产、基础地理信息产品更新；与 02、03 星组网", "status": "在轨", "stateCls": "active", "stateLabel": "在轨运行", "badge": null, "star": null}, {"time": "2025-12-27", "year": "2025", "name": "风云四号C星（FY-4C）", "cat": "气象卫星（静止）", "group": "weather", "orbit": "地球静止轨道", "res": "静止轨道多通道成像与高光谱探测", "use": "新一代静止气象业务观测", "status": "在轨测试", "stateCls": "testing", "stateLabel": "在轨测试", "badge": null, "star": null}];
+const GROUP_NAME = {"weather": "气象卫星", "disaster": "环境减灾", "ocean": "海洋卫星", "optical": "光学 / 商业遥感", "sar": "微波 SAR / InSAR", "hyperspec": "高光谱", "survey": "立体测绘"};
+const GROUP_COLOR = {weather:"var(--weather)",disaster:"var(--disaster)",ocean:"var(--ocean)",optical:"var(--optical)",sar:"var(--sar)",hyperspec:"var(--hyperspec)",survey:"var(--survey)"};
+const chipsEl = document.getElementById("chips");
+const timeline = document.getElementById("timeline");
+const btn = document.getElementById("btnPlay");
+const progress = document.getElementById("progress");
+let filter = "all";
+let litCount = 0, playing = false, timer = null, idx = 0;
+
+// chips
+const groups = ["all", "star", ...Object.keys(GROUP_NAME)];
+const CHIP_NAME = {all:"全部", star:"★ 里程碑"};
+groups.forEach(g=>{
+  const c = document.createElement("button");
+  c.className = "chip" + (g==="all"?" on":"");
+  c.textContent = CHIP_NAME[g] || GROUP_NAME[g];
+  c.onclick = ()=>{ filter=g; [...chipsEl.children].forEach(x=>x.classList.remove("on")); c.classList.add("on"); render(); };
+  chipsEl.appendChild(c);
+});
+
+function visible(){ return DATA.filter(d=>filter==="all"||d.group===filter||(filter==="star"&&d.star)); }
+
+function render(){
+  timeline.innerHTML = "";
+  litCount = 0; updateProgress();
+  const list = visible();
+  if(!list.length){ timeline.innerHTML='<div class="empty">该类型暂无卫星</div>'; return; }
+  let lastYear = "";
+  list.forEach((d,i)=>{
+    if(d.year!==lastYear){
+      lastYear = d.year;
+      const yc = document.createElement("div");
+      yc.className = "year";
+      const cnt = list.filter(x=>x.year===d.year).length;
+      yc.innerHTML = `<h2>${d.year} 年<span class="yc">${cnt} 颗</span></h2>`;
+      timeline.appendChild(yc);
+    }
+    const card = document.createElement("div");
+    card.className = "card" + (d.star ? " star" : "");
+    card.dataset.index = i;
+    card.style.setProperty("--gc", GROUP_COLOR[d.group]);
+    const badge = d.badge ? `<span class="star-badge">★ ${d.badge}</span>` : "";
+    const note = d.star ? `<div class="star-note"><b>里程碑</b>${d.star}</div>` : "";
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="date">${d.time}</span>
+        <span class="tag-wrap"><span class="tag">${GROUP_NAME[d.group]}</span> ${badge}</span>
+      </div>
+      <h3>${d.name}</h3>
+      <div class="meta"><b>类别</b>${d.cat}</div>
+      <div class="meta"><b>轨道</b>${d.orbit}</div>
+      <div class="meta"><b>观测能力</b>${d.res}</div>
+      <div class="use">${d.use}</div>
+      ${note}
+      <div class="state"><span class="dot ${d.stateCls}"></span>${d.stateLabel}</div>`;
+    timeline.appendChild(card);
+  });
+  bindIO();
+}
+
+function cards(){ return [...timeline.querySelectorAll(".card")]; }
+function updateProgress(){ progress.textContent = `已展现 ${litCount} / ${visible().length}`; }
+
+function lightNext(){
+  const list = cards();
+  if(idx >= list.length){ stopPlay(); return; }
+  list[idx].classList.add("lit");
+  list[idx].scrollIntoView({block:"center",behavior:"smooth"});
+  litCount++; idx++; updateProgress();
+  if(idx >= list.length) stopPlay();
+}
+function startPlay(){
+  render(); idx = 0; playing = true;
+  btn.classList.remove("off"); btn.textContent = "⏸ 暂停";
+  timer = setInterval(lightNext, 750);
+}
+function stopPlay(){
+  playing = false; clearInterval(timer); timer=null;
+  btn.classList.add("off"); btn.textContent = "▶ 继续播放";
+}
+btn.onclick = ()=> playing ? stopPlay() : (timer ? startPlay() : startPlay());
+
+// 滚动进入视口也自动点亮
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("lit"); if(!cards().includes(e.target)){} } });
+},{threshold:.15});
+function bindIO(){ io.disconnect(); cards().forEach(c=>io.observe(c)); }
+
+render(); bindIO();
+document.getElementById("kTotal").textContent = DATA.length;
+document.getElementById("kActive").textContent = DATA.filter(d=>d.stateCls!=="retired").length;
+</script>
+</body>
+</html>
