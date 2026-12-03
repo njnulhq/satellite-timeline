@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>无人机航测航线参数试算器 · 航空与航天遥感数据获取</title>
+<style>
+:root{
+  --blue:#005CA1; --blue2:#4472C4; --green:#2E7D50; --green-bg:#70AD47;
+  --ink:#1f2329; --sub:#5a6472; --line:#dbe6f0; --bg:#f3f7fb; --panel:#ffffff;
+  --soft:#eef4fb; --warn:#b45309; --warn-bg:#fef3e2;
+  --font:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  --mono:"Consolas","SFMono-Regular",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--font); color:var(--ink); background:var(--bg);
+  min-height:100%; -webkit-tap-highlight-color:transparent;
+  background-image:radial-gradient(900px 500px at 10% -10%, rgba(68,114,196,.10), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(0,92,161,.08), transparent 55%);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(14px,3vw,30px)}
+header.top{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:16px 20px;border-radius:18px;color:#fff;
+  background:linear-gradient(120deg,var(--blue) 0%,var(--blue2) 100%);
+  box-shadow:0 10px 30px rgba(0,92,161,.22);
+}
+header.top .dot{width:12px;height:34px;border-radius:6px;background:rgba(255,255,255,.35)}
+header.top h1{font-size:clamp(18px,2.2vw,25px);letter-spacing:1px}
+header.top p{font-size:13px;opacity:.85;margin-top:3px}
+header.top .tag{margin-left:auto;font-size:12px;padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.45)}
+.grid{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:22px;margin-top:22px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:20px;box-shadow:0 6px 20px rgba(31,55,90,.08);
+}
+.panel h2{font-size:16px;color:var(--blue);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.panel h2::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--blue2)}
+.field{margin-bottom:14px}
+.field label{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-bottom:6px}
+.field label .unit{color:var(--blue2);font-family:var(--mono);font-size:12px}
+.field input{
+  width:100%;padding:10px 12px;font-size:15px;font-family:var(--mono);color:var(--ink);
+  border:1px solid var(--line);border-radius:11px;background:var(--soft);outline:none;transition:.15s;
+}
+.field input:focus{border-color:var(--blue2);background:#fff;box-shadow:0 0 0 3px rgba(68,114,196,.15)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.btn{
+  font-family:var(--font);font-size:14px;cursor:pointer;border-radius:11px;padding:10px 18px;border:1px solid transparent;
+  transition:.15s;
+}
+.btn.primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-weight:700;box-shadow:0 6px 16px rgba(0,92,161,.25)}
+.btn.ghost{background:#fff;color:var(--blue);border-color:var(--line)}
+.btn:hover{transform:translateY(-1px)}
+.result{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:520px){.result{grid-template-columns:1fr}}
+.card{
+  border:1px solid var(--line);border-radius:15px;padding:15px 16px;background:linear-gradient(180deg,#fff,var(--soft));
+}
+.card .k{font-size:13px;color:var(--sub);margin-bottom:6px}
+.card .v{font-size:24px;font-weight:800;color:var(--blue);font-family:var(--mono)}
+.card .v small{font-size:13px;font-weight:600;color:var(--sub);margin-left:4px}
+.card.hl{border-color:rgba(46,125,80,.35);background:linear-gradient(180deg,#fff,#f0f8f2)}
+.card.hl .v{color:var(--green)}
+.note{margin-top:16px;padding:13px 15px;border-radius:13px;background:var(--warn-bg);color:var(--warn);font-size:13px;line-height:1.6}
+.ref{margin-top:22px}
+.ref h2{font-size:16px;color:var(--blue);margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+th{background:var(--blue);color:#fff;font-weight:700}
+td:first-child{text-align:left;color:var(--sub)}
+.tip{font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:10px}
+footer{margin-top:26px;text-align:center;font-size:12px;color:var(--sub);padding-bottom:10px}
+.formula{font-family:var(--mono);background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--blue);margin-top:6px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="dot"></div>
+    <div>
+      <h1>无人机航测航线参数试算器</h1>
+      <p>《航空与航天遥感数据获取》第 2 课时 · 航测任务设计与航线规划 · 课堂互动工具</p>
+    </div>
+    <div class="tag">示例参数仅演示方法</div>
+  </header>
+
+  <div class="grid">
+    <!-- 输入 -->
+    <section class="panel">
+      <h2>相机与测区参数</h2>
+      <div class="row2">
+        <div class="field">
+          <label>像元尺寸 a <span class="unit">μm</span></label>
+          <input id="pix" type="number" step="0.01" min="0.1" value="3.24">
+        </div>
+        <div class="field">
+          <label>焦距 f <span class="unit">mm</span></label>
+          <input id="focal" type="number" step="0.01" min="1" value="7.85">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>目标 GSD <span class="unit">cm</span></label>
+          <input id="gsd" type="number" step="0.1" min="0.5" value="5">
+        </div>
+        <div class="field">
+          <label>像幅 · 航向像素 <span class="unit">px</span></label>
+          <input id="nAlong" type="number" step="1" min="1" value="5472">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>像幅 · 旁向像素 <span class="unit">px</span></label>
+          <input id="nCross" type="number" step="1" min="1" value="3648">
+        </div>
+        <div class="field">
+          <label>测区 · 航向长 L <span class="unit">m</span></label>
+          <input id="L" type="number" step="1" min="1" value="600">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>测区 · 旁向宽 W <span class="unit">m</span></label>
+          <input id="W" type="number" step="1" min="1" value="400">
+        </div>
+        <div class="field">
+          <label>航向重叠 p <span class="unit">%</span></label>
+          <input id="pAlong" type="number" step="1" min="0" max="90" value="75">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>旁向重叠 q <span class="unit">%</span></label>
+          <input id="pCross" type="number" step="1" min="0" max="90" value="65">
+        </div>
+        <div class="field">
+          <label>&nbsp;</label>
+          <div class="actions">
+            <button class="btn primary" id="calc" type="button">计算航线参数</button>
+            <button class="btn ghost" id="reset" type="button">恢复示例</button>
+          </div>
+        </div>
+      </div>
+      <div class="formula">
+        相对航高 H = f · R / a；<br>
+        基线 d = 航向像幅 ×(1 − p)；航带间距 b = 旁向像幅 ×(1 − q)。
+      </div>
+    </section>
+
+    <!-- 结果 -->
+    <section class="panel">
+      <h2>计算结果</h2>
+      <div class="result">
+        <div class="card hl">
+          <div class="k">相对航高 H</div>
+          <div class="v" id="rH">—<small>m</small></div>
+        </div>
+        <div class="card">
+          <div class="k">像幅地面尺寸（航向 × 旁向）</div>
+          <div class="v" id="rFrame">—<small>m</small></div>
+        </div>
+        <div class="card">
+          <div class="k">摄影基线 d（航向）</div>
+          <div class="v" id="rBase">—<small>m</small></div>
+        </div>
+        <div class="card">
+          <div class="k">航带间距 b（旁向）</div>
+          <div class="v" id="rStrip">—<small>m</small></div>
+        </div>
+        <div class="card">
+          <div class="k">航线条数</div>
+          <div class="v" id="rLines">—<small>条</small></div>
+        </div>
+        <div class="card">
+          <div class="k">单航线像片数</div>
+          <div class="v" id="rPerLine">—<small>张</small></div>
+        </div>
+        <div class="card hl" style="grid-column:1/-1">
+          <div class="k">预计总像片数</div>
+          <div class="v" id="rTotal">—<small>张</small></div>
+        </div>
+      </div>
+      <div class="note">
+        结果未计入边界覆盖余量与补飞；山地、密楼、海岛、河道道路等复杂地形应适当加大重叠度并采用仿地飞行。实际作业须按所用相机检校参数、地形起伏与现行规范取值复核。
+      </div>
+    </section>
+  </div>
+
+  <!-- 规范参考 -->
+  <section class="panel ref">
+    <h2>规范参考口径（课件对照）</h2>
+    <table>
+      <thead>
+        <tr><th>测图比例尺</th><th>GSD 限值</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1 : 500</td><td>≤ 5 cm</td><td>大比例尺城镇与工程测绘</td></tr>
+        <tr><td>1 : 1000</td><td>≤ 10 cm（宜 8 cm）</td><td>一般地形测绘</td></tr>
+        <tr><td>1 : 2000</td><td>≤ 20 cm（宜 16 cm）</td><td>中小比例尺与资源调查</td></tr>
+      </tbody>
+    </table>
+    <p class="tip">重叠度参考：正射摄影航向 65%–75%、旁向 30%–45%；倾斜摄影 / 实景三维航向 &gt; 70%、旁向 &gt; 60%。航向超边界不少于 2 条基线，旁向超边界不少于半幅像片。</p>
+  </section>
+
+  <footer>池州学院 地理与规划学院 · 测绘工程教学用 · 参数以现行低空数字航空摄影规范为准</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var def = { pix:"3.24", focal:"7.85", gsd:"5", nAlong:"5472", nCross:"3648", L:"600", W:"400", pAlong:"75", pCross:"65" };
+
+  function num(id){ return parseFloat($(id).value); }
+  function ceil(x){ return Math.ceil(x - 1e-9); }
+  function fmt(x){ return (Math.round(x*100)/100).toFixed(2).replace(/\.?0+$/,""); }
+
+  function calc(){
+    var a = num("pix"), f = num("focal"), R = num("gsd");
+    var nA = num("nAlong"), nC = num("nCross"), L = num("L"), W = num("W");
+    var p = num("pAlong")/100, q = num("pCross")/100;
+
+    if(!(a>0)||!(f>0)||!(R>0)||!(nA>0)||!(nC>0)||!(L>0)||!(W>0)||!(p>=0)||!(q>=0)){
+      setResult(null); return;
+    }
+    var Rm = R/100;                 // GSD 换算为 m
+    var amm = a/1000;              // 像元换算为 mm
+    var H = f*Rm/amm;             // 相对航高 m
+    var frameA = nA*Rm;           // 航向像幅地面长 m
+    var frameC = nC*Rm;          // 旁向像幅地面宽 m
+    var d = frameA*(1-p);        // 基线
+    var b = frameC*(1-q);        // 航带间距
+    var lines = b>0 ? ceil(W/b) : 0;
+    var perLine = d>0 ? ceil(L/d) : 0;
+    var total = lines*perLine;
+    setResult({H:H, frameA:frameA, frameC:frameC, d:d, b:b, lines:lines, perLine:perLine, total:total});
+  }
+
+  function setResult(r){
+    if(!r){
+      ["rH","rFrame","rBase","rStrip","rLines","rPerLine","rTotal"].forEach(function(k){ $(k).innerHTML="—<small></small>"; });
+      return;
+    }
+    $("rH").innerHTML = fmt(r.H) + "<small>m</small>";
+    $("rFrame").innerHTML = fmt(r.frameA) + " × " + fmt(r.frameC) + "<small>m</small>";
+    $("rBase").innerHTML = fmt(r.d) + "<small>m</small>";
+    $("rStrip").innerHTML = fmt(r.b) + "<small>m</small>";
+    $("rLines").innerHTML = r.lines + "<small>条</small>";
+    $("rPerLine").innerHTML = r.perLine + "<small>张</small>";
+    $("rTotal").innerHTML = r.total + "<small>张</small>";
+  }
+
+  function reset(){
+    Object.keys(def).forEach(function(k){ $(k).value = def[k]; });
+    calc();
+  }
+
+  $("calc").addEventListener("click", calc);
+  $("reset").addEventListener("click", reset);
+  document.querySelectorAll("input").forEach(function(inp){
+    inp.addEventListener("input", calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
